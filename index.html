@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofoliu | Web Design &amp; Soluții Digitale</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #111111;
+            --text-muted: #666666;
+            --accent: #000000;
+            --card-bg: #f3f4f6;
+            --border-color: #e5e7eb;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5%;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            margin-left: 25px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .btn-cta {
+            background: var(--accent);
+            color: #ffffff !important;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+        .hero {
+            padding: 80px 5% 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero h1 span {
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 650px;
+        }
+        .filters {
+            padding: 30px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            padding: 10px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+        .portfolio-grid {
+            padding: 20px 5% 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+        }
+        .project-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+        .project-card.hide {
+            display: none;
+        }
+        .img-wrapper {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+        .project-card:hover .img-wrapper {
+            transform: translateY(-4px);
+        }
+        .img-wrapper svg {
+            width: 100%;
+            height: 100%;
+        }
+        .project-category {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .project-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+        .cta-banner {
+            background: #111111;
+            color: #ffffff;
+            text-align: center;
+            padding: 80px 5%;
+            margin-top: 40px;
+        }
+        .cta-banner h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 25px;
+        }
+        .cta-banner h2 em {
+            font-style: italic;
+            font-weight: 300;
+        }
+        .cta-banner a {
+            display: inline-block;
+            background: #ffffff;
+            color: #111111;
+            padding: 14px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer {
+            padding: 40px 5%;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            gap: 15px;
+        }
+        @media (max-width: 600px) {
+            nav a:not(.btn-cta) {
+                display: none;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">NUMELE TĂU.</a>
+        <nav>
+            <a href="#proiecte">Portofoliu</a>
+            <a href="#contact" class="btn-cta">Cere o ofertă</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>PORTOFOLIU <span>2026</span></h1>
+        <p>Un site web profesionist este unul dintre cele mai puternice instrumente pentru afacerea ta — aduce clienți noi în timp ce tu te concentrezi pe munca ta.</p>
+    </section>
+
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">Toate</button>
+        <button class="filter-btn" data-filter="business">Site-uri de Prezentare</button>
+        <button class="filter-btn" data-filter="ecommerce">Magazine Online</button>
+        <button class="filter-btn" data-filter="ai">Automatizări &amp; AI</button>
+    </div>
+
+    <main class="portfolio-grid" id="proiecte">
+        <a href="#" class="project-card" data-category="ecommerce">
+            <div class="img-wrapper">
+                <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="800" height="600" fill="#18181b"/>
+                    <text x="50%" y="50%" fill="#ffffff" font-size="32" font-family="sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">PROIECT E-COMMERCE 01</text>
+                </svg>
+            </div>
+            <div class="project-category">Magazin Online</div>
+            <h3 class="project-title">Nume Client 1</h3>
+        </a>
+
+        <a href="#" class="project-card" data-category="business">
+            <div class="img-wrapper">
+                <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="800" height="600" fill="#27272a"/>
+                    <text x="50%" y="50%" fill="#ffffff" font-size="32" font-family="sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">SITE PREZENTARE 02</text>
+                </svg>
+            </div>
+            <div class="project-category">Site de Prezentare</div>
+            <h3 class="project-title">Nume Client 2</h3>
+        </a>
+
+        <a href="#" class="project-card" data-category="ai">
+            <div class="img-wrapper">
+                <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="800" height="600" fill="#3f3f46"/>
+                    <text x="50%" y="50%" fill="#ffffff" font-size="32" font-family="sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">SOLUȚIE AI 03</text>
+                </svg>
+            </div>
+            <div class="project-category">Aplicație Web &amp; AI</div>
+            <h3 class="project-title">Nume Client 3</h3>
+        </a>
+
+        <a href="#" class="project-card" data-category="ecommerce">
+            <div class="img-wrapper">
+                <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="800" height="600" fill="#1e293b"/>
+                    <text x="50%" y="50%" fill="#ffffff" font-size="32" font-family="sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">PROIECT E-COMMERCE 04</text>
+                </svg>
+            </div>
+            <div class="project-category">Magazin Online</div>
+            <h3 class="project-title">Nume Client 4</h3>
+        </a>
+
+        <a href="#" class="project-card" data-category="business">
+            <div class="img-wrapper">
+                <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="800" height="600" fill="#0f172a"/>
+                    <text x="50%" y="50%" fill="#ffffff" font-size="32" font-family="sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">SITE PREZENTARE 05</text>
+                </svg>
+            </div>
+            <div class="project-category">Site de Prezentare</div>
+            <h3 class="project-title">Nume Client 5</h3>
+        </a>
+
+        <a href="#" class="project-card" data-category="ai">
+            <div class="img-wrapper">
+                <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="800" height="600" fill="#171717"/>
+                    <text x="50%" y="50%" fill="#ffffff" font-size="32" font-family="sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="middle">AUTOMATIZARE 06</text>
+                </svg>
+            </div>
+            <div class="project-category">Automatizări &amp; AI</div>
+            <h3 class="project-title">Nume Client 6</h3>
+        </a>
+    </main>
+
+    <section class="cta-banner" id="contact">
+        <h2>HAI SĂ CONSTRUIM CEVA <em>EXTRAORDINAR</em> ÎMPREUNĂ</h2>
+        <a href="mailto:contact@domeniu.ro">TRIMITE UN MESAJ</a>
+    </section>
+
+    <footer>
+        <div>© 2026 NUMELE TĂU. Toate drepturile rezervate.</div>
+        <div>Email: contact@domeniu.ro | Tel: +40 700 000 000</div>
+    </footer>
+
+    <script>
+        const buttons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.project-card');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                cards.forEach(card => {
+                    card.classList.toggle('hide', filter !== 'all' && card.getAttribute('data-category') !== filter);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
